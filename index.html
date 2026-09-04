@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>휴학, 나만 이렇게 막막한가 — 계획표 공유</title>
+<meta name="description" content="휴학한 사람들이 그 시간을 실제로 어떻게 썼는지, 계획표 그대로 봅니다. 지금 대기자 명단을 받고 있어요.">
+<meta property="og:title" content="나랑 비슷한 사람은 휴학을 어떻게 보냈을까">
+<meta property="og:description" content="휴학한 사람들이 그 시간을 실제로 어떻게 썼는지, 계획표 그대로 봅니다. 지금 대기자 명단을 받고 있어요.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#1b1b1a; --ink2:#575652; --ink3:#8b8983;
+  --bg:#faf9f6; --card:#ffffff; --line:#e6e3dc; --line2:#cfccc3;
+  --accent:#2f5fa8; --accent-bg:#eaf1fa;
+  --ok:#1d7a5c; --warn-bg:#fbf1de; --warn-ink:#7a4c0a;
+  --r:10px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;
+  line-height:1.65; font-size:16px; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:520px; margin:0 auto; padding:0 20px}
+section{padding:44px 0}
+.hero{padding:56px 0 40px}
+h1{font-size:27px; line-height:1.4; font-weight:700; margin:0 0 14px; letter-spacing:-.02em}
+h2{font-size:19px; font-weight:600; margin:0 0 14px; letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{font-size:16px; color:var(--ink2)}
+.eyebrow{font-size:13px; color:var(--accent); font-weight:600; margin:0 0 10px; letter-spacing:.02em}
+.quotes{border-left:3px solid var(--line2); padding:2px 0 2px 16px; margin:0 0 20px}
+.quotes p{color:var(--ink2); font-size:15px; margin:0 0 9px}
+.quotes p:last-child{margin:0}
+hr{border:none; border-top:1px solid var(--line); margin:0}
+
+/* 서비스 설명 */
+.mock{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:0 0 20px}
+.searchbar{border:1px solid var(--line2); border-radius:99px; padding:11px 16px; color:var(--ink3); font-size:14px; background:#fff; margin-bottom:12px}
+.tagrow{display:flex; gap:6px; flex-wrap:wrap}
+.tg{font-size:12.5px; background:var(--accent-bg); color:var(--accent); border-radius:99px; padding:5px 11px}
+.feat{list-style:none; margin:0; padding:0}
+.feat li{font-size:14.5px; color:var(--ink2); line-height:1.6; padding:0 0 16px}
+.feat li:last-child{padding-bottom:0}
+.feat b{display:block; font-size:15px; color:var(--ink); font-weight:600; margin-bottom:3px}
+
+/* 폼 */
+.formwrap{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px}
+label{display:block; font-size:14px; font-weight:600; margin:0 0 7px}
+.hint{font-size:12.5px; color:var(--ink3); font-weight:400; margin:0 0 8px}
+input[type=email],input[type=text],textarea{
+  width:100%; font:inherit; font-size:16px; padding:12px 13px;
+  border:1px solid var(--line2); border-radius:var(--r); background:#fff; color:var(--ink);
+}
+textarea{min-height:74px; resize:vertical; line-height:1.55}
+input:focus,textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-bg)}
+.field{margin-bottom:20px}
+.opts{display:flex; flex-direction:column; gap:7px}
+.opt{display:flex; align-items:flex-start; gap:9px; border:1px solid var(--line2); border-radius:var(--r); padding:11px 12px; cursor:pointer; font-size:14.5px; background:#fff}
+.opt:has(input:checked){border-color:var(--accent); background:var(--accent-bg)}
+.opt input{margin:2px 0 0; accent-color:var(--accent); flex:none; width:17px; height:17px}
+.opt em{font-style:normal; display:block; font-size:12.5px; color:var(--ink3); margin-top:2px}
+.submit{
+  width:100%; font:inherit; font-size:16px; font-weight:600; padding:15px;
+  background:var(--ink); color:#fff; border:none; border-radius:var(--r); cursor:pointer;
+}
+.submit:disabled{opacity:.5; cursor:default}
+.err{font-size:13px; color:#b3261e; margin:7px 0 0; display:none}
+.err.on{display:block}
+.fine{font-size:12px; color:var(--ink3); margin:12px 0 0; line-height:1.6}
+
+/* 완료 */
+.done{display:none; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px 20px; text-align:center}
+.done.on{display:block}
+.done .mark{width:46px; height:46px; border-radius:50%; background:var(--ok); margin:0 auto 14px; position:relative}
+.done .mark::after{content:""; position:absolute; left:17px; top:12px; width:9px; height:17px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg)}
+.done h2{margin-bottom:10px}
+.done p{font-size:14.5px; color:var(--ink2)}
+.note{background:var(--warn-bg); color:var(--warn-ink); border-radius:var(--r); padding:12px 14px; font-size:13px; line-height:1.6; text-align:left; margin-top:18px}
+footer{padding:30px 0 48px; font-size:12.5px; color:var(--ink3); text-align:center; line-height:1.7}
+@media (min-width:560px){ h1{font-size:31px} .hero{padding:70px 0 46px} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">휴학생 계획표 공유 서비스</p>
+    <h1>나랑 비슷한 사람은<br>휴학을 어떻게 보냈을까</h1>
+    <p class="lead">휴학한 사람들이 그 시간을 실제로 어떻게 썼는지, 계획표 그대로 봅니다. 검색하면 성공담만 나오고, 주변엔 딱히 물어볼 사람도 없었던 그 이야기요.</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>휴학계는 냈는데</h2>
+    <div class="quotes">
+      <p>“1년을 어떻게 굴려야 잘 쓴 건지 모르겠다”</p>
+      <p>“남들은 다 뭔가 하고 있는 것 같은데 나만 노는 것 같다”</p>
+      <p>“계획은 세웠는데 이게 맞는 방향인지 확신이 안 선다”</p>
+    </div>
+    <p class="lead">막막함의 정체는 정보 부족이 아니라 <strong>확신 없음</strong>에 가깝습니다. 그리고 확신은 나와 비슷한 처지였던 사람의 실제 기록에서 옵니다.</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>이런 걸 만들고 있어요</h2>
+
+    <div class="mock">
+      <div class="searchbar"><span>계획표 검색</span></div>
+      <div class="tagrow">
+        <span class="tg">#자격증</span><span class="tg">#어학</span><span class="tg">#인턴</span>
+        <span class="tg">#대외활동</span><span class="tg">#교환학생</span><span class="tg">#운동</span>
+      </div>
+    </div>
+
+    <ul class="feat">
+      <li><b>카테고리를 고를 필요 없이 검색으로</b>직무든 자격증이든, 궁금한 걸 그대로 치면 관련된 계획표가 나옵니다.</li>
+      <li><b>계획표는 한눈에</b>활동별로 색이 나뉘어서, 그 사람이 1년을 어떤 비중으로 굴렸는지 한 화면에서 보입니다.</li>
+      <li><b>회사 이름은 안 씁니다</b>어디에 지원했는지 같은 민감한 정보는 빼고, 시간을 어떻게 썼는지 과정만 공유합니다. 그래서 올리는 쪽도 부담이 적습니다.</li>
+      <li><b>휴학을 끝낸 사람들의 후기는 그냥 볼 수 있게</b>해보고 아쉬웠던 것, 휴학 때 해둘 만한 것들은 로그인 없이 열어둘 생각입니다.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>먼저 써볼 사람을 찾고 있어요</h2>
+    <p class="lead" style="margin-bottom:22px">준비되면 가장 먼저 알려드릴게요. 30초면 됩니다.</p>
+
+    <form class="formwrap" id="f" novalidate>
+
+      <div class="field">
+        <label for="email">이메일</label>
+        <p class="hint">베타 오픈 때 딱 한 번 보냅니다. 다른 곳에 쓰지 않아요.</p>
+        <input type="email" id="email" name="email" placeholder="name@university.ac.kr" autocomplete="email" inputmode="email">
+        <p class="err" id="e-email">이메일을 입력해 주세요</p>
+      </div>
+
+      <div class="field">
+        <label>지금 어디쯤 계신가요</label>
+        <p class="hint">가장 가까운 것 하나만 골라주세요.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="status" value="임박_계획있음_확신없음"><span>휴학이 확정됐고 계획도 세웠는데, 이게 맞는지 확신이 없어요</span></label>
+          <label class="opt"><input type="radio" name="status" value="임박_계획없음"><span>휴학은 확정됐는데 계획을 아직 못 짰어요</span></label>
+          <label class="opt"><input type="radio" name="status" value="고민중"><span>휴학을 할지 말지 고민 중이에요</span></label>
+          <label class="opt"><input type="radio" name="status" value="휴학중"><span>이미 휴학 중이에요</span></label>
+          <label class="opt"><input type="radio" name="status" value="복학함"><span>휴학을 끝내고 복학했어요</span></label>
+        </div>
+        <p class="err" id="e-status">하나만 골라주세요</p>
+      </div>
+
+      <div class="field">
+        <label>계획표를 찾는다면 무엇으로 찾고 싶나요</label>
+        <p class="hint">하나만 골라주세요. 검색과 해시태그를 무엇 중심으로 만들지가 여기서 정해집니다.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="axis" value="학교학과"><span>같은 학교·학과 사람<em>사정이 비슷해야 참고가 돼요</em></span></label>
+          <label class="opt"><input type="radio" name="axis" value="진로직무"><span>같은 진로·직무를 준비하는 사람<em>학교가 달라도 목표가 같으면 돼요</em></span></label>
+          <label class="opt"><input type="radio" name="axis" value="활동"><span>특정 활동으로<em>자격증, 어학, 인턴, 대외활동처럼 할 일 단위로</em></span></label>
+          <label class="opt"><input type="radio" name="axis" value="기간"><span>휴학 기간이 같은 사람<em>2학기든 1년이든, 주어진 시간이 같은 쪽</em></span></label>
+        </div>
+        <p class="err" id="e-axis">하나만 골라주세요</p>
+      </div>
+
+      <div class="field">
+        <label>내 계획표도 공유할 수 있나요</label>
+        <p class="hint">이름과 지원하려는 회사는 쓰지 않습니다. 학과·학번과 시간을 어떻게 썼는지만 올라갑니다.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="supply" value="공유가능"><span>네, 공유할 수 있어요</span></label>
+          <label class="opt"><input type="radio" name="supply" value="보기만"><span>보기만 하고 싶어요</span></label>
+        </div>
+        <p class="err" id="e-supply">하나만 골라주세요</p>
+      </div>
+
+      <div class="field" id="planwrap" style="display:none">
+        <label for="plan">이번 휴학의 목표를 한 줄로 적어주세요</label>
+        <p class="hint">선택 사항이지만, 적어주시면 비슷한 사람을 먼저 연결해 드려요.</p>
+        <textarea id="plan" name="plan" placeholder="예) HR 직무로 인턴 한 번은 해보고 복학하기"></textarea>
+      </div>
+
+      <button type="submit" class="submit" id="btn">대기자 명단에 등록하기</button>
+      <p class="err" id="e-net" style="text-align:center">전송에 실패했어요. 잠시 후 다시 시도해 주세요.</p>
+      <p class="fine">수집한 이메일은 베타 안내 목적으로만 쓰고, 실험이 끝나면 폐기합니다.</p>
+    </form>
+
+    <div class="done" id="done">
+      <div class="mark"></div>
+      <h2>등록됐어요</h2>
+      <p>베타가 열리면 이 이메일로 가장 먼저 알려드릴게요.</p>
+      <div class="note">
+        솔직하게 말씀드리면, 이 서비스는 <strong>아직 만들어지는 중</strong>입니다. 정말 필요로 하는 사람이 있는지 먼저 확인하고 만들려고 지금 대기자를 받고 있어요. 남겨주신 답변이 그대로 설계에 반영됩니다. 고맙습니다.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    학생 팀이 만들고 있는 서비스입니다<br>
+    문의 <span id="contact">team@example.com</span>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   설정 — 배포 전에 이 두 줄만 바꾸세요
+
+   ENDPOINT : 응답을 받을 주소. 비워두면 아무 데도 저장되지 않는
+              테스트 모드로 동작합니다. 반드시 채우고 배포하세요.
+
+              권장) 구글 시트 (건수 제한 없음, 무료)
+                    함께 있는 sheet-backend.gs 파일의 설명대로 배포한 뒤
+                    "https://script.google.com/macros/s/..../exec"
+
+              대안) Formspree 등 폼 서비스
+                    "https://formspree.io/f/xxxxxxxx"
+                    ※ 무료 요금제는 월 50건 제한이 있습니다
+
+   CONTACT  : 하단에 표시할 문의 이메일
+   ============================================================ */
+var ENDPOINT = "";
+var CONTACT  = "team@example.com";
+
+document.getElementById('contact').textContent = CONTACT;
+
+var f = document.getElementById('f');
+var btn = document.getElementById('btn');
+var landedAt = Date.now();
+
+/* 공유 가능을 고르면 한 줄 작성란을 연다 (skin in the game) */
+f.addEventListener('change', function(e){
+  if (e.target.name === 'supply') {
+    document.getElementById('planwrap').style.display =
+      e.target.value === '공유가능' ? 'block' : 'none';
+  }
+  var map = {email:'e-email', status:'e-status', axis:'e-axis', supply:'e-supply'};
+  if (map[e.target.name]) document.getElementById(map[e.target.name]).classList.remove('on');
+});
+document.getElementById('email').addEventListener('input', function(){
+  document.getElementById('e-email').classList.remove('on');
+});
+
+function val(n){ var el = f.querySelector('input[name="'+n+'"]:checked'); return el ? el.value : ''; }
+
+f.addEventListener('submit', function(ev){
+  ev.preventDefault();
+  document.getElementById('e-net').classList.remove('on');
+
+  var email = document.getElementById('email').value.trim();
+  var ok = true;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('e-email').classList.add('on'); ok = false; }
+  if (!val('status')) { document.getElementById('e-status').classList.add('on'); ok = false; }
+  if (!val('axis'))   { document.getElementById('e-axis').classList.add('on');   ok = false; }
+  if (!val('supply')) { document.getElementById('e-supply').classList.add('on'); ok = false; }
+  if (!ok) { f.querySelector('.err.on').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+  var params = new URLSearchParams(location.search);
+  var payload = {
+    email: email,
+    status: val('status'),
+    axis: val('axis'),
+    supply: val('supply'),
+    plan: document.getElementById('plan').value.trim(),
+    source: params.get('src') || '(직접입력)',
+    seconds: Math.round((Date.now() - landedAt) / 1000),
+    at: new Date().toISOString()
+  };
+
+  btn.disabled = true;
+  btn.textContent = '보내는 중…';
+
+  function finish(){
+    f.style.display = 'none';
+    document.getElementById('done').classList.add('on');
+    document.getElementById('done').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  if (!ENDPOINT) {
+    console.warn('[테스트 모드] ENDPOINT가 비어 있어 응답이 어디에도 저장되지 않았습니다.', payload);
+    setTimeout(finish, 400);
+    return;
+  }
+
+  /* 구글 Apps Script는 사전 요청(preflight)을 처리하지 못하므로
+     text/plain 으로 보내 단순 요청으로 만든다. 본문은 그대로 JSON. */
+  var toSheet = ENDPOINT.indexOf('script.google.com') !== -1;
+
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: toSheet
+      ? { 'Content-Type': 'text/plain;charset=utf-8' }
+      : { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    finish();
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = '대기자 명단에 등록하기';
+    document.getElementById('e-net').classList.add('on');
+  });
+});
+</script>
+
+</body>
+</html>
