@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 
@@ -41,6 +42,16 @@ public class GlobalExceptionHandler {
         log.error("시트 쓰기 실패", e);
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
                 .body(ApiError.of("STORAGE_UNAVAILABLE", "잠시 후 다시 시도해주세요."));
+    }
+
+    /**
+     * 없는 경로. 아래 catch-all 보다 먼저 잡아야 404 가 500 으로 둔갑하지 않는다.
+     * 이 서버는 화면이 없어서 루트("/") 도 여기로 온다.
+     */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> onNotFound(NoResourceFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiError.of("NOT_FOUND", "해당 경로가 없습니다."));
     }
 
     @ExceptionHandler(Exception.class)
