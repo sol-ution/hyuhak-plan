@@ -1,0 +1,15 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# 절대 커밋하지 말 것 — 서비스 계정 키
+*.json.key
+service-account*.json
+credentials*.json
+.env
+.env.*
+!.env.example

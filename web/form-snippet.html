@@ -1,0 +1,86 @@
+<!--
+  랜딩 페이지 3종에 그대로 붙여넣는 폼.
+
+  중요: 세 페이지의 폼은 완전히 같아야 한다.
+  문항이 다르면 variant 간 비교가 성립하지 않는다 — 어느 쪽이 좋았던 게
+  문구 때문인지 문항 때문인지 구분할 수 없게 된다.
+  디자인(색, 여백, 버튼 모양)만 페이지별로 다르게 하자.
+
+  name 속성은 tracker.js 가 읽는 키다. 바꾸지 말 것.
+-->
+<form data-landing-form novalidate>
+
+  <!-- 1. 현재 취업 준비 상태 -->
+  <fieldset>
+    <legend>지금 취업 준비는 어느 단계인가요?</legend>
+    <label><input type="radio" name="q1_prep_stage" value="NO_GOAL" required> 아직 목표 직무를 못 정했다</label>
+    <label><input type="radio" name="q1_prep_stage" value="GOAL_ONLY"> 목표 직무는 정했지만 뭘 해야 할지 모르겠다</label>
+    <label><input type="radio" name="q1_prep_stage" value="ACTIVITIES_KNOWN"> 해야 할 활동은 알지만 일정은 없다</label>
+    <label><input type="radio" name="q1_prep_stage" value="SCHEDULED"> 대략적인 일정까지 잡아뒀다</label>
+    <label><input type="radio" name="q1_prep_stage" value="DETAILED_PLAN"> 주/월 단위 계획대로 실행 중이다</label>
+  </fieldset>
+
+  <!-- 2. 비교·검증 문제 경험 -->
+  <fieldset>
+    <legend>내 계획이 맞는지 확인하기 어려웠던 적이 있나요?</legend>
+    <label><input type="radio" name="q2_blocked_freq" value="OFTEN" required> 자주 있다</label>
+    <label><input type="radio" name="q2_blocked_freq" value="SOMETIMES"> 몇 번 있다</label>
+    <label><input type="radio" name="q2_blocked_freq" value="RARELY"> 거의 없다</label>
+    <label><input type="radio" name="q2_blocked_freq" value="NEVER"> 전혀 없다</label>
+  </fieldset>
+
+  <!--
+    3. 지불 의향 (선택)
+    이 실험의 목적이 수요 검증이라면 결국 이 문항이 있어야 한다.
+    백엔드는 이미 받을 준비가 돼 있으니(Q열), 넣기로 결정하면 이 블록 주석만 풀면 된다.
+  -->
+  <!--
+  <fieldset>
+    <legend>이 기능에 월 얼마까지 낼 수 있나요?</legend>
+    <label><input type="radio" name="q3_wtp" value="NONE"> 무료만 쓴다</label>
+    <label><input type="radio" name="q3_wtp" value="W3000"> 3,000원</label>
+    <label><input type="radio" name="q3_wtp" value="W5000"> 5,000원</label>
+    <label><input type="radio" name="q3_wtp" value="W9900"> 9,900원</label>
+    <label><input type="radio" name="q3_wtp" value="W15000_PLUS"> 15,000원 이상</label>
+  </fieldset>
+  -->
+
+  <label>
+    희망 직무 <span aria-hidden="true">(선택)</span>
+    <input type="text" name="job_field" maxlength="200" placeholder="예: 데이터 분석">
+  </label>
+
+  <label>
+    이메일
+    <input type="email" name="email" required maxlength="254" placeholder="you@example.com">
+  </label>
+
+  <!-- 봇 함정. 사람 눈에는 보이지 않아야 한다. -->
+  <div style="position:absolute;left:-9999px;" aria-hidden="true">
+    <label>website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
+  </div>
+
+  <!-- 개인정보보호법: 필수 동의와 선택 동의를 반드시 분리한다 -->
+  <label>
+    <input type="checkbox" name="consent_required" required>
+    <strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.
+    <small>
+      수집 항목: 이메일, 설문 응답 · 목적: 서비스 출시 안내 및 수요 조사 ·
+      보유 기간: 수집일로부터 6개월 후 파기 · 동의를 거부할 수 있고, 거부 시 신청이 제한됩니다.
+    </small>
+  </label>
+
+  <label>
+    <input type="checkbox" name="consent_marketing">
+    [선택] 관련 소식과 베타 테스트 안내를 받겠습니다.
+  </label>
+
+  <button type="submit" data-track="CTA_CLICK" data-track-meta="form_submit_button">사전 신청하기</button>
+
+  <p data-landing-error hidden role="alert"></p>
+</form>
+
+<div data-landing-done hidden>
+  <h3>신청이 접수됐어요.</h3>
+  <p>출시 준비가 되면 입력하신 이메일로 가장 먼저 알려드릴게요.</p>
+</div>
