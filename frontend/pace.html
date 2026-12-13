@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PACE — 목표 모임</title>
+  <link rel="stylesheet" href="assets/flow.css" />
+  <style>
+    :root{--bg:#fcfbf7;--paper:#fff;--soft:#f5f6f1;--line:#e4e8df;--ink:#15203c;--muted:#748092;--lime:#b9eb43;--lime-soft:#f1ffd3;--blue:#6baefa;--purple:#8d7cf0;--orange:#ffae68;
+      --flow-accent:#628e1b;--flow-input:#72a61e;--flow-checked:#9bd339;--flow-checked-bg:#fbfff3;--flow-button-bg:var(--lime);--flow-button-ink:#263315}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.035em}button,input{font:inherit}.shell{max-width:1320px;margin:auto;padding:0 28px 68px}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font-weight:900;font-size:25px;letter-spacing:-.08em}.logo i{display:inline-block;width:9px;height:9px;margin-left:2px;border-radius:50%;background:var(--lime)}.nav-mid{display:flex;gap:25px;color:#7a8492;font-size:14px}.nav-mid b{color:var(--ink)}.profile{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:700}.face{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,#ffdb75,#ff9d7c);display:grid;place-items:center;font-size:17px}
+    .hero{padding:55px 0 37px;display:flex;justify-content:space-between;align-items:end;gap:30px}.eyebrow{color:#5e8c1d;font-size:13px;font-weight:850}.hero h1{font-size:42px;letter-spacing:-.075em;line-height:1.08;margin:9px 0 0}.hero p{color:var(--muted);font-size:15px;line-height:1.58;margin:12px 0 0}.cta{border:0;background:var(--ink);color:#fff;font-weight:900;padding:14px 17px;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 0 #42506d}.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #42506d}
+    .labelrow{display:flex;align-items:center;justify-content:space-between;margin:12px 0 14px}.labelrow h2{font-size:19px;margin:0;letter-spacing:-.05em}.labelrow span{color:var(--muted);font-size:13px}.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .room{position:relative;min-height:201px;padding:19px;border-radius:18px;border:1px solid var(--line);background:var(--paper);overflow:hidden;text-align:left;color:var(--ink);cursor:pointer;transition:.2s transform,.2s border}.room:hover,.room.active{transform:translateY(-3px);border-color:#9ec940;box-shadow:0 12px 24px #1726150d}.room.active:after{content:"선택됨";position:absolute;top:14px;right:13px;font-size:10px;color:#304314;background:var(--lime);padding:5px 7px;border-radius:999px;font-weight:850}.art{position:absolute;right:-10px;bottom:-16px;width:112px;height:112px;border-radius:35px;opacity:.9}.r1 .art{background:linear-gradient(145deg,#b29aff,#725ee9);transform:rotate(20deg)}.r2 .art{background:linear-gradient(145deg,#8bcaff,#4d91e9);border-radius:50%}.r3 .art{background:linear-gradient(145deg,#ffc978,#f7915d);clip-path:polygon(50% 0,100% 30%,84% 100%,16% 100%,0 30%)}.r4 .art{background:linear-gradient(145deg,#9beaaf,#48b47b);border-radius:50% 50% 13px 13px}.room .emoji{position:absolute;right:24px;bottom:17px;font-size:40px;z-index:1}.room small{color:#788397;font-size:11px}.room h3{font-size:20px;line-height:1.14;margin:10px 0 8px;letter-spacing:-.06em;max-width:180px}.room p{font-size:12px;color:#677386;line-height:1.45;margin:0;max-width:190px}.members{position:absolute;left:19px;bottom:16px;display:flex;align-items:center}.avatar{border:2px solid var(--paper);margin-left:-7px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#eee}.avatar:first-child{margin-left:0}.member-count{margin-left:8px;color:#748092;font-size:11px}
+    .app{margin-top:39px;display:grid;grid-template-columns:1fr 275px;gap:16px}.main-panel,.side-panel{background:var(--paper);border:1px solid var(--line);border-radius:19px}.roomhead{padding:25px 26px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:18px}.roomid{display:flex;gap:13px;align-items:center}.roomicon{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#c2b0ff,#806aed);display:grid;place-items:center;font-size:24px}.roomid h2{margin:0;font-size:23px;letter-spacing:-.065em}.roomid p{margin:5px 0 0;color:var(--muted);font-size:13px}.join{background:transparent;border:1px solid #a9b2b9;color:var(--ink);border-radius:9px;padding:9px 11px;font-weight:750;cursor:pointer}
+    .tabs{padding:0 21px;display:flex;gap:17px;border-bottom:1px solid var(--line)}.tabs button{padding:14px 3px 12px;border:0;background:transparent;color:#929ba4;font-size:13px;cursor:pointer}.tabs button.on{color:#5c8a1c;font-weight:850;border-bottom:2px solid #80b52a}.content{padding:21px 25px 27px}.goal{background:#f1f7e9;border:1px solid #d8e6c9;border-radius:14px;padding:16px 17px;display:flex;justify-content:space-between;gap:15px;align-items:center}.goal small{color:#78916e;font-size:11px;font-weight:700}.goal h3{margin:5px 0 0;font-size:17px;letter-spacing:-.045em}.progress{text-align:right;min-width:130px}.progress b{font-size:15px;color:#5e941b}.bar{height:6px;background:#d5e1d0;border-radius:10px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:62%;background:#a7dc43;border-radius:10px}
+    .content-title{font-size:15px;margin:25px 0 12px;display:flex;justify-content:space-between}.content-title span{font-size:12px;color:var(--muted);font-weight:500}.members-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.member-card{background:#fafbf9;border:1px solid #e4e9e1;border-radius:12px;padding:13px}.member-card .top{display:flex;align-items:center;gap:7px}.member-card .top .avatar{margin:0;width:27px;height:27px;border:0}.member-card b{font-size:12px}.member-card small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.member-card p{margin:11px 0 6px;font-size:11px;color:#627083}.tinybar{height:4px;background:#e3e8e2;border-radius:9px}.tinybar i{display:block;background:var(--blue);height:100%;border-radius:9px}
+    .feed-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.feed-title b{font-size:15px}.feed-title button{border:0;background:#eef2ee;color:#52615b;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}.feed-card{border:1px solid #e1e7e2;border-radius:12px;padding:14px;background:#fbfcfa}.feed-user{display:flex;gap:8px;align-items:center;font-size:12px}.feed-user small{color:var(--muted);font-size:10px}.feed-card p{font-size:13px;line-height:1.5;color:#405066;margin:12px 0}.reaction{font-size:11px;color:#6e7989;display:flex;gap:13px}
+    .side-panel{padding:20px}.side-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.side-title b{font-size:15px}.side-title span{font-size:11px;color:var(--muted)}.rank{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #edf0eb}.rank:last-child{border:0}.rank-num{font-size:12px;font-weight:850;color:#86919a;width:15px}.rank .avatar{margin:0;border:0;width:29px;height:29px}.rank-info{flex:1}.rank-info b{font-size:12px}.rank-info small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.rank-score{color:#60971d;font-size:12px;font-weight:850}.notice{margin-top:20px;padding:15px;background:#f2f7ed;border-radius:12px;border:1px solid #dae6d0}.notice small{font-size:10px;color:#538fa3;font-weight:800}.notice p{font-size:13px;line-height:1.45;margin:7px 0;color:#556759}.notice button{margin-top:12px;width:100%;border:0;background:var(--blue);border-radius:8px;padding:9px;color:#11263a;font-size:12px;font-weight:850;cursor:pointer}
+    @media(max-width:930px){.rooms{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:1fr}.side-panel{display:none}}@media(max-width:600px){.shell{padding:0 17px 40px}.nav-mid{display:none}.hero{padding:38px 0 28px;display:block}.hero h1{font-size:38px}.cta{margin-top:23px}.rooms{grid-template-columns:1fr}.room{min-height:174px}.app{margin-top:29px}.roomhead{padding:18px}.content{padding:17px}.members-grid{grid-template-columns:1fr}.goal{display:block}.progress{text-align:left;margin-top:13px}.profile span{display:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav><div class="logo">pace<i></i></div><div class="nav-mid"><b>모임 찾기</b><span>내 진행 현황</span><span>챌린지</span></div><div class="profile"><span>○○님의 이번 주</span><div class="face">🌱</div></div></nav>
+
+    <section class="hero">
+      <div><div class="eyebrow">같은 목표를 가진 사람들이 모이는 곳</div><h1>계획은 세웠는데,<br>혼자 하니 자꾸 밀린다면</h1><p>같은 목표를 가진 사람들과 공동 목표를 정하고, 매주 서로의 계획을 점검해 보세요.<br>각자의 이행률을 확인하며 응원과 자극 속에서 끝까지 목표를 이어갈 수 있어요.</p></div>
+      <button class="cta" data-open-flow data-track="CTA_CLICK" data-track-meta="hero">나에게 맞는 모임 찾기</button>
+    </section>
+
+    <div class="labelrow"><h2>지금 참여할 수 있는 모임</h2><span>관심 분야와 목표를 골라보세요</span></div>
+    <section class="rooms">
+      <button class="room r1 active" onclick="selectRoom(this,'마케팅 인턴 준비방','이번 달 포트폴리오 1개 완성','🎨')"><div class="art"></div><div class="emoji">🎨</div><small>마케팅 · 4주 챌린지</small><h3>마케팅 인턴<br>준비방</h3><p>포트폴리오를 완성하고 지원까지 함께해요.</p><div class="members"><div class="avatar">🌼</div><div class="avatar">🦊</div><div class="avatar">☁️</div><span class="member-count">18명 참여 중</span></div></button>
+      <button class="room r2" onclick="selectRoom(this,'UX 포트폴리오 완성방','케이스 스터디 1개 완성','🧩')"><div class="art"></div><div class="emoji">🧩</div><small>디자인 · 3주 챌린지</small><h3>UX 포트폴리오<br>완성방</h3><p>매주 피드백과 함께 한 편씩 완성해요.</p><div class="members"><div class="avatar">🧸</div><div class="avatar">🐳</div><div class="avatar">🌿</div><span class="member-count">12명 참여 중</span></div></button>
+      <button class="room r3" onclick="selectRoom(this,'공모전 첫 수상방','기획서 초안 제출하기','🏆')"><div class="art"></div><div class="emoji">🏆</div><small>공모전 · 2주 챌린지</small><h3>공모전 첫 수상<br>도전방</h3><p>아이디어부터 기획서까지 함께 밀어붙여요.</p><div class="members"><div class="avatar">🐥</div><div class="avatar">🍀</div><div class="avatar">🦁</div><span class="member-count">9명 참여 중</span></div></button>
+      <button class="room r4" onclick="selectRoom(this,'데이터 분석 입문방','SQL 과제 10개 완주','📊')"><div class="art"></div><div class="emoji">📊</div><small>데이터 · 4주 챌린지</small><h3>데이터 분석<br>입문방</h3><p>작은 과제를 매일 해내며 포트폴리오를 쌓아요.</p><div class="members"><div class="avatar">🐢</div><div class="avatar">🌙</div><div class="avatar">🪴</div><span class="member-count">23명 참여 중</span></div></button>
+    </section>
+
+    <section class="app">
+      <div class="main-panel">
+        <div class="roomhead"><div class="roomid"><div class="roomicon" id="roomIcon">🎨</div><div><h2 id="roomName">마케팅 인턴 준비방</h2><p>비슷한 목표의 18명이 이번 주를 함께 달리고 있어요.</p></div></div><button class="join" data-open-flow data-track="CTA_CLICK" data-track-meta="room_join">모임 참여하기</button></div>
+        <div class="tabs"><button class="on">이번 주</button><button>멤버 계획</button><button>피드</button></div>
+        <div class="content">
+          <div class="goal"><div><small>이번 주 공동 목표 · D-3</small><h3 id="goalText">이번 달 포트폴리오 1개 완성</h3></div><div class="progress"><b>62% 달성</b><div class="bar"><i></i></div></div></div>
+          <div class="content-title"><b>함께 달리는 멤버</b><span>내 계획을 공유하면 여기에 보여요</span></div>
+          <div class="members-grid"><div class="member-card"><div class="top"><div class="avatar">🌼</div><div><b>브랜딩꿈나무</b><small>이번 주 4/5일</small></div></div><p>카드뉴스 포트폴리오 초안 완성</p><div class="tinybar"><i style="width:80%"></i></div></div><div class="member-card"><div class="top"><div class="avatar">🦊</div><div><b>인턴가보자</b><small>이번 주 3/5일</small></div></div><p>산업 리서치 3개 마무리</p><div class="tinybar"><i style="width:60%;background:var(--purple)"></i></div></div><div class="member-card"><div class="top"><div class="avatar">☁️</div><div><b>기획러버</b><small>이번 주 2/5일</small></div></div><p>기획안 1차 피드백 반영</p><div class="tinybar"><i style="width:40%;background:var(--orange)"></i></div></div></div>
+          <div class="feed-title"><b>오늘의 진행 기록</b><button onclick="addRecord()">+ 기록 남기기</button></div>
+          <article class="feed-card" id="record"><div class="feed-user"><div class="avatar">🌼</div><div><b>브랜딩꿈나무</b><small> · 34분 전</small></div></div><p>오늘 카드뉴스 포트폴리오의 타깃 분석까지 끝냈어요! 내일은 레퍼런스를 정리해서 첫 시안을 만들어 볼게요. 🔥</p><div class="reaction"><span>💚 12 응원해요</span><span>💬 4 댓글</span><span>⚡ 자극받았어요</span></div></article>
+        </div>
+      </div>
+      <aside class="side-panel"><div class="side-title"><b>이번 주 리더보드</b><span>실행률 기준</span></div><div class="rank"><span class="rank-num">1</span><div class="avatar">🌼</div><div class="rank-info"><b>브랜딩꿈나무</b><small>4일 계획 완료</small></div><span class="rank-score">84</span></div><div class="rank"><span class="rank-num">2</span><div class="avatar">🦊</div><div class="rank-info"><b>인턴가보자</b><small>3일 계획 완료</small></div><span class="rank-score">72</span></div><div class="rank"><span class="rank-num">3</span><div class="avatar">☁️</div><div class="rank-info"><b>기획러버</b><small>2일 계획 완료</small></div><span class="rank-score">51</span></div><div class="rank"><span class="rank-num">4</span><div class="avatar">🌱</div><div class="rank-info"><b>나</b><small>아직 계획 미등록</small></div><span class="rank-score">—</span></div><div class="notice"><small>다음 계획 점검</small><p>일요일 밤 9시, 이번 주를 함께 돌아봐요.</p><button data-open-flow data-track="CTA_CLICK" data-track-meta="weekly_check">점검 모임 참여 신청</button></div></aside>
+    </section>
+  </div>
+
+  <script>
+    // 모임 미리보기 안의 방 선택·기록 문구. 화면만 바꾸고 서버에는 아무것도 보내지 않는다.
+    function selectRoom(el,name,goal,icon){document.querySelectorAll('.room').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('roomName').textContent=name;document.getElementById('goalText').textContent=goal;document.getElementById('roomIcon').textContent=icon}
+    function addRecord(){document.getElementById('record').querySelector('p').textContent='새로운 계획 기록을 남길 준비가 되었어요. 오늘 해낸 일을 한 줄로 남기고, 내일의 실행을 약속해 보세요.'}
+  </script>
+
+  <!-- 신청 모달. 문항·name·value 는 세 페이지가 같아야 한다(scripts/tests/landing.test.mjs 가 검사). -->
+  <div class="overlay" data-flow-overlay hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-label="사전 신청">
+      <button type="button" class="close" data-flow-close aria-label="닫기">×</button>
+
+      <form data-landing-form novalidate>
+        <div data-step>
+          <div class="step-count">1 / 2</div>
+          <fieldset data-required>
+            <legend>현재 취업 준비 상황과 가장 가까운 것을 골라주세요.</legend>
+            <p class="hint">가장 가까운 답변 하나를 선택해주세요.</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q1_prep_stage" value="GOAL_ONLY"><span>희망 직무나 진로 목표만 정해져 있다. (예: 마케팅, 개발, HR 등)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="ACTIVITIES_KNOWN"><span>필요한 준비 활동은 알지만(예: 인턴, 자격증, 공모전 등) 구체적인 순서나 일정은 아직 없다.</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="SCHEDULED"><span>구체적으로 어떤 활동을 언제 할지 정해 두었다. (예: 1~2월 자격증 공부 및 시험, 3~6월 인턴 준비 및 지원)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="DETAILED_PLAN"><span>세부 실행 계획까지 정해 두었다. (예: 주 5회 단어 50개 암기, 2월까지 토익 900점 달성)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="NO_GOAL"><span>아직 희망 직무나 진로 목표를 정하지 못했다.</span></label>
+            </div>
+            <p class="error" data-field-error hidden>답변을 하나 선택해주세요.</p>
+          </fieldset>
+          <button type="button" class="next" data-next>다음</button>
+        </div>
+
+        <div data-step hidden>
+          <div class="step-count">2 / 2</div>
+          <fieldset data-required>
+            <legend>취업 준비 계획이 맞는지 확인하거나 다른 사례와 비교하기 어려워, 계획한 만큼 준비하지 못한 적이 있나요?</legend>
+            <p class="hint">가장 가까운 답변 하나를 선택해주세요.</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="OFTEN"><span>자주 있다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="SOMETIMES"><span>가끔 있다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="RARELY"><span>거의 없다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="NEVER"><span>없다</span></label>
+            </div>
+            <p class="error" data-field-error hidden>답변을 하나 선택해주세요.</p>
+          </fieldset>
+          <button type="button" class="next" data-next>다음</button>
+          <button type="button" class="back" data-prev>← 이전 질문</button>
+        </div>
+
+        <div data-step hidden>
+          <div class="step-count">마지막 단계</div>
+          <h2>모임 오픈 소식을 받을 이메일을 입력해주세요.</h2>
+          <p class="hint">입력한 이메일로 모임 안내와 참여 방법을 보내드릴게요.</p>
+          <div data-field>
+            <input class="email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="example@email.com" aria-label="이메일">
+            <p class="error" data-field-error hidden>올바른 이메일 주소를 입력해주세요.</p>
+          </div>
+
+          <!-- 봇 함정. 사람 눈에는 보이지 않아야 한다. -->
+          <div class="trap" aria-hidden="true"><label>website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+
+          <!-- 개인정보보호법: 필수 동의와 선택 동의를 반드시 분리한다 -->
+          <div class="consents">
+            <div data-field>
+              <label class="consent"><input type="checkbox" name="consent_required"><span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.<small>수집 항목: 이메일, 설문 응답 · 목적: 서비스 출시 안내 및 수요 조사 · 보유 기간: 수집일로부터 6개월 후 파기 · 동의를 거부할 수 있고, 거부 시 신청이 제한됩니다.</small></span></label>
+              <p class="error" data-field-error hidden>개인정보 수집·이용에 동의해야 신청할 수 있어요.</p>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent_marketing"><span>[선택] 관련 소식과 베타 테스트 안내를 받겠습니다.</span></label>
+          </div>
+
+          <p class="error" data-landing-error hidden role="alert"></p>
+          <button type="submit" class="next" data-track="CTA_CLICK" data-track-meta="form_submit_button">모임 참여 신청하기</button>
+          <button type="button" class="back" data-prev>← 이전 질문</button>
+        </div>
+      </form>
+
+      <div class="success" data-landing-done hidden>
+        <div class="spark">✦</div>
+        <h2>모임 참여 신청이 완료됐어요.</h2>
+        <p>입력한 이메일로 안내를 보내드릴게요.</p>
+        <button type="button" class="next" data-flow-close>메인으로 돌아가기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- GA4: 측정 ID 가 정해지면 아래 주석을 풀고 G-XXXXXXX 를 바꾼다
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+  -->
+  <script>window.LANDING = { api: 'https://hyuhak-plan-production.up.railway.app', variant: 'PACE' };</script>
+  <script src="assets/landing.js"></script>
+  <script src="assets/tracker.js"></script>
+</body>
+</html>
