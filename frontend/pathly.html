@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pathly — 맞춤 계획표 매칭</title>
+  <link rel="stylesheet" href="assets/flow.css" />
+  <style>
+    :root{--ink:#13203e;--muted:#68748a;--line:#e7e8e0;--cream:#fcfbf6;--lime:#b9eb43;--lime-soft:#f2ffcf;--lav:#eee9ff;--lav-text:#5e55c9;
+      --flow-accent:var(--lav-text);--flow-input:#699e18;--flow-checked:#9fd737;--flow-checked-bg:#fbfff2;--flow-button-bg:#17203b;--flow-button-ink:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.04em}
+    button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 28px 90px}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:900;letter-spacing:-.08em}.logo b{color:#6559e8}.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;color:#6c7485}.navlinks button{border:0;background:#19233e;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+    .hero{text-align:center;padding:67px 0 52px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--lav);color:var(--lav-text);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:850}.eyebrow i{width:7px;height:7px;background:#6b5fe8;border-radius:50%}
+    h1{font-size:clamp(43px,5.5vw,68px);line-height:1.05;letter-spacing:-.085em;margin:18px 0}.hero p{margin:0 auto;max-width:670px;color:var(--muted);font-size:17px;line-height:1.65}.cta{margin-top:27px;border:0;border-radius:13px;background:#17203b;color:#fff;padding:16px 20px;font-size:16px;font-weight:850;box-shadow:0 7px 0 #35405b;cursor:pointer;transition:.16s}.cta:hover{transform:translateY(3px);box-shadow:0 4px 0 #35405b}.note{margin-top:16px;color:#999f9d;font-size:12px}
+    .preview{background:#fff;border:1px solid #e3e4dd;border-radius:28px;overflow:hidden;box-shadow:0 25px 55px rgba(26,39,23,.11)}.top{height:83px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 31px;gap:9px}.dot{width:12px;height:12px;background:#dfe4db;border-radius:50%}.dot:nth-child(2){background:#d2d9cf}.dot:nth-child(3){background:#bdc8b9}.top span{font-size:17px;font-weight:800;color:#54616a;margin-left:10px}
+    .case{padding:37px 36px 34px;min-height:535px;position:relative}.badge{display:inline-block;background:var(--lav);color:var(--lav-text);border-radius:11px;padding:10px 13px;font-size:15px;font-weight:850}.case-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 34px}.case-head h2{font-size:36px;letter-spacing:-.075em;margin:0}.case-head p{font-size:17px;color:#5f6a7b;margin:10px 0 0}.same{background:var(--lime-soft);color:#568122;border-radius:999px;padding:10px 13px;font-size:15px;font-weight:800;white-space:nowrap}
+    .timeline{border-left:3px solid #e2ebe0;padding-left:29px;margin-left:11px;max-width:660px}.step{position:relative;padding-bottom:27px}.step:last-child{padding-bottom:0}.step:before{content:"";position:absolute;left:-38px;top:2px;width:16px;height:16px;background:var(--lime);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #cbd8c6}.step b{display:block;font-size:18px;letter-spacing:-.045em}.step span{display:block;font-size:16px;color:#667386;margin-top:8px}
+    .result{max-width:725px;margin-top:31px;border-radius:15px;background:#f5f7f2;padding:18px 19px;display:flex;align-items:center;gap:13px}.check{width:35px;height:35px;background:var(--lime);border-radius:11px;display:grid;place-items:center;font-size:19px;font-weight:900}.result b{font-size:16px;display:block}.result small{display:block;color:#738072;font-size:14px;margin-top:5px}
+    .floating{position:absolute;right:-20px;bottom:33px;background:#263026;color:#fff;border-radius:20px;padding:19px 22px;box-shadow:0 14px 31px rgba(29,41,24,.22);transform:rotate(1.1deg);font-size:16px;font-weight:800;line-height:1.45}.floating strong{color:var(--lime)}
+    @media(max-width:700px){.wrap{padding:0 16px 50px}.navlinks span{display:none}.hero{padding:42px 0 38px}.hero p{font-size:15px}.preview{border-radius:20px}.top{height:64px;padding:0 20px}.case{padding:28px 23px;min-height:500px}.case-head{display:block;margin:20px 0 28px}.case-head h2{font-size:29px}.same{display:inline-block;margin-top:14px}.case-head p{font-size:14px}.timeline{padding-left:23px}.step b{font-size:15px}.step span{font-size:13px}.floating{display:none}.result{margin-top:27px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <div class="logo">path<b>ly</b></div>
+      <div class="navlinks"><span>준비 사례</span><span>서비스 소개</span><button data-open-flow data-track="CTA_CLICK" data-track-meta="nav">사례 찾기</button></div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><i></i> 내 상황에 가까운 취업 준비 사례</div>
+      <h1>내 취업 계획,<br>이대로 괜찮을까?</h1>
+      <p>희망 직무와 현재 준비 상태를 바탕으로, 나와 비슷한 목표를 가진 사람들의 실제 준비 계획을 비교해 보세요.<br>내 상황과 가까운 사례로 내 목표에 확신을 가질 수 있어요.</p>
+      <button class="cta" data-open-flow data-track="CTA_CLICK" data-track-meta="hero">나에게 맞는 계획표 찾아보기 →</button>
+      <div class="note">신청 전, 두 개의 짧은 질문으로 현재 상황을 확인해요.</div>
+    </section>
+
+    <section class="preview">
+      <div class="top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>준비 사례 미리보기</span></div>
+      <div class="case">
+        <div class="badge">예시 · 유사도 92%</div>
+        <div class="case-head">
+          <div><h2>마케팅 직무 준비</h2><p>3학년 · 인턴 경험 없음 · 포트폴리오 준비 중</p></div>
+          <div class="same">나와 비슷해요</div>
+        </div>
+        <div class="timeline">
+          <div class="step"><b>12월 — 포트폴리오 주제 정하기</b><span>관심 산업 3개 탐색 · 기획안 1개 완성</span></div>
+          <div class="step"><b>1–2월 — 프로젝트 2개 진행</b><span>브랜드 분석 1건 · 콘텐츠 제작 1건</span></div>
+          <div class="step"><b>3월 — 인턴 지원 시작</b><span>자소서 보완 · 지원 리스트 만들기</span></div>
+        </div>
+        <div class="result"><div class="check">✓</div><div><b>이 사례의 다음 결과</b><small>중견기업 마케팅 인턴 서류 합격</small></div></div>
+        <div class="floating"><strong>내 상황을 입력하면</strong><br>비슷한 사례를 찾아드려요.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 신청 모달. 문항·name·value 는 세 페이지가 같아야 한다(scripts/tests/landing.test.mjs 가 검사). -->
+  <div class="overlay" data-flow-overlay hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-label="사전 신청">
+      <button type="button" class="close" data-flow-close aria-label="닫기">×</button>
+
+      <form data-landing-form novalidate>
+        <div data-step>
+          <div class="step-count">1 / 2</div>
+          <fieldset data-required>
+            <legend>현재 취업 준비 상황과 가장 가까운 것을 골라주세요.</legend>
+            <p class="hint">가장 가까운 답변 하나를 선택해주세요.</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q1_prep_stage" value="GOAL_ONLY"><span>희망 직무나 진로 목표만 정해져 있다. (예: 마케팅, 개발, HR 등)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="ACTIVITIES_KNOWN"><span>필요한 준비 활동은 알지만(예: 인턴, 자격증, 공모전 등) 구체적인 순서나 일정은 아직 없다.</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="SCHEDULED"><span>구체적으로 어떤 활동을 언제 할지 정해 두었다. (예: 1~2월 자격증 공부 및 시험, 3~6월 인턴 준비 및 지원)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="DETAILED_PLAN"><span>세부 실행 계획까지 정해 두었다. (예: 주 5회 단어 50개 암기, 2월까지 토익 900점 달성)</span></label>
+              <label class="option"><input type="radio" name="q1_prep_stage" value="NO_GOAL"><span>아직 희망 직무나 진로 목표를 정하지 못했다.</span></label>
+            </div>
+            <p class="error" data-field-error hidden>답변을 하나 선택해주세요.</p>
+          </fieldset>
+          <button type="button" class="next" data-next>다음</button>
+        </div>
+
+        <div data-step hidden>
+          <div class="step-count">2 / 2</div>
+          <fieldset data-required>
+            <legend>취업 준비 계획이 맞는지 확인하거나 다른 사례와 비교하기 어려워, 계획한 만큼 준비하지 못한 적이 있나요?</legend>
+            <p class="hint">가장 가까운 답변 하나를 선택해주세요.</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="OFTEN"><span>자주 있다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="SOMETIMES"><span>가끔 있다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="RARELY"><span>거의 없다</span></label>
+              <label class="option"><input type="radio" name="q2_blocked_freq" value="NEVER"><span>없다</span></label>
+            </div>
+            <p class="error" data-field-error hidden>답변을 하나 선택해주세요.</p>
+          </fieldset>
+          <button type="button" class="next" data-next>다음</button>
+          <button type="button" class="back" data-prev>← 이전 질문</button>
+        </div>
+
+        <div data-step hidden>
+          <div class="step-count">마지막 단계</div>
+          <h2>비교 결과를 받을 이메일을 입력해주세요.</h2>
+          <p class="hint">입력한 이메일로 비교 리포트와 서비스 오픈 소식을 보내드릴게요.</p>
+          <div data-field>
+            <input class="email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="example@email.com" aria-label="이메일">
+            <p class="error" data-field-error hidden>올바른 이메일 주소를 입력해주세요.</p>
+          </div>
+
+          <!-- 봇 함정. 사람 눈에는 보이지 않아야 한다. -->
+          <div class="trap" aria-hidden="true"><label>website <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+
+          <!-- 개인정보보호법: 필수 동의와 선택 동의를 반드시 분리한다 -->
+          <div class="consents">
+            <div data-field>
+              <label class="consent"><input type="checkbox" name="consent_required"><span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.<small>수집 항목: 이메일, 설문 응답 · 목적: 서비스 출시 안내 및 수요 조사 · 보유 기간: 수집일로부터 6개월 후 파기 · 동의를 거부할 수 있고, 거부 시 신청이 제한됩니다.</small></span></label>
+              <p class="error" data-field-error hidden>개인정보 수집·이용에 동의해야 신청할 수 있어요.</p>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent_marketing"><span>[선택] 관련 소식과 베타 테스트 안내를 받겠습니다.</span></label>
+          </div>
+
+          <p class="error" data-landing-error hidden role="alert"></p>
+          <button type="submit" class="next" data-track="CTA_CLICK" data-track-meta="form_submit_button">비교 리포트 신청하기</button>
+          <button type="button" class="back" data-prev>← 이전 질문</button>
+        </div>
+      </form>
+
+      <div class="success" data-landing-done hidden>
+        <div class="spark">✦</div>
+        <h2>비교 리포트 신청이 완료됐어요.</h2>
+        <p>입력한 이메일로 안내를 보내드릴게요.</p>
+        <button type="button" class="next" data-flow-close>메인으로 돌아가기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- GA4: 측정 ID 가 정해지면 아래 주석을 풀고 G-XXXXXXX 를 바꾼다
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+  -->
+  <script>window.LANDING = { api: 'https://hyuhak-plan-production.up.railway.app', variant: 'PATHLY' };</script>
+  <script src="assets/landing.js"></script>
+  <script src="assets/tracker.js"></script>
+</body>
+</html>
