@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>랜딩 실험 — 내부 목차</title>
+  <style>
+    :root{--ink:#13203e;--muted:#6b7589;--line:#e5e6df;--bg:#fcfbf6;--card:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.035em;padding:0 16px}
+    main{max-width:600px;margin:0 auto;padding:60px 0 80px}
+    h1{font-size:28px;letter-spacing:-.06em;margin:0 0 8px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 30px}
+    a.card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+    a.card:hover{border-color:#b9c3a8;transform:translateY(-2px)}
+    .name{font-size:17px;font-weight:850;letter-spacing:-.045em}
+    .desc{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#f0f1ea;padding:5px 8px;border-radius:7px;white-space:nowrap}
+    .note{margin-top:28px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:12.5px;line-height:1.65;color:var(--muted)}
+    .note b{color:var(--ink)}
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]){--ink:#f3f4ef;--muted:#9aa3b2;--line:#2f353d;--bg:#14171b;--card:#1c2026}
+      :root:not([data-theme="light"]) code{background:#272c33}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>랜딩 실험 — 내부 목차</h1>
+    <p class="sub">세 페이지 모두 같은 설문 폼을 쓰고 같은 API 로 보낸다. 다른 건 디자인과 카피뿐.</p>
+
+    <a class="card" href="pathly.html">
+      <div><div class="name">Pathly</div><div class="desc">비슷한 사람의 준비 사례를 찾아 비교</div></div>
+      <code>PATHLY</code>
+    </a>
+    <a class="card" href="planmate.html">
+      <div><div class="name">Planmate</div><div class="desc">익명으로 계획 공유하고 피드백</div></div>
+      <code>PLANMATE</code>
+    </a>
+    <a class="card" href="pace.html">
+      <div><div class="name">PACE</div><div class="desc">같은 목표끼리 모여 공동 목표 설정</div></div>
+      <code>PACE</code>
+    </a>
+
+    <div class="note">
+      <b>배포 후 리허설</b> — 세 페이지에서 각각 한 번씩 제출한 뒤, 시트 <code>responses</code> C열에
+      서로 다른 값 세 개가 들어왔는지 확인. 셋 다 같은 값이면 실험이 무의미해진다.
+      테스트 행은 트래픽 돌리기 전에 삭제.
+    </div>
+  </main>
+</body>
+</html>

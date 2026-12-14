@@ -1,0 +1,10 @@
+server {
+    listen      ${PORT};
+    server_name _;
+
+    root  /usr/share/nginx/html;
+    index index.html;
+
+    # 정적 파일이라 캐시를 짧게. 랜딩 문구를 고쳤을 때 바로 반영되게.
+    add_header Cache-Control "public, max-age=300";
+}
