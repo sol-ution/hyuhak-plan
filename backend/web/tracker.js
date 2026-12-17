@@ -1,12 +1,12 @@
 /*
  * 랜딩 페이지 3종이 공통으로 쓰는 추적 스크립트.
  *
- * 역할 분담
- *   GA4   : page_view, 유입 경로, 기기, 스크롤 깊이  (자동 수집)
- *   이 파일: CTA_CLICK, MODAL_OPEN, FORM_START, FORM_SUBMIT, FORM_ERROR
+ * 기록하는 것
+ *   PAGE_VIEW, CTA_CLICK, MODAL_OPEN, FORM_START, FORM_SUBMIT, FORM_ERROR
  *
- * page_view 를 여기서 보내지 않는 게 핵심이다. 방문자당 이벤트가 4~5건에서
- * 1~2건으로 줄어서 Sheets 쓰기 할당량에 걸리지 않는다.
+ * PAGE_VIEW 로 방문 수를 센다. 방문자당 요청이 한 번 늘지만,
+ * 서버가 5초/20건 단위로 묶어 시트에 쓰기 때문에 Sheets 쓰기 횟수는
+ * 방문자 수가 늘어도 그대로다.
  *
  * 쓰는 법 (각 랜딩 페이지 </body> 앞)
  *   <script>window.LANDING = { api: 'https://<api-host>', variant: 'PATHLY' };</script>
@@ -102,6 +102,24 @@
   }
 
   window.landingTrack = track;
+
+  /* ---------- 페이지 조회 ----------
+     방문 수를 세는 유일한 신호다. 기기와 유입처는 meta 에 담는다
+     (events 시트에는 전용 컬럼이 없다).
+     고유 방문자는 session_id 를 중복 제거해서 구한다. */
+  (function pageView() {
+    var ua = navigator.userAgent || '';
+    var ref = '';
+    try {
+      if (document.referrer) ref = new URL(document.referrer).hostname;
+    } catch (e) { ref = ''; }
+
+    track('PAGE_VIEW', JSON.stringify({
+      device: /mobi|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop',
+      ref: ref || 'direct',
+      path: location.pathname
+    }));
+  })();
 
   /* ---------- 자동 바인딩 ---------- */
   document.addEventListener('click', function (e) {

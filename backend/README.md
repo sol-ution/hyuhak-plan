@@ -12,8 +12,6 @@ Spring Boot + Google Sheets.
 ```
 랜딩 페이지 (정적 호스팅)
   │
-  ├─ GA4 ────────────▶ page_view, 유입, 기기, 스크롤
-  │
   └─ POST /api/responses ─┐
      POST /api/events ────┤
                           ▼
@@ -24,8 +22,8 @@ Spring Boot + Google Sheets.
                      responses / events / dashboard
 ```
 
-GA4 와 시트의 역할을 겹치지 않게 나눈 게 중요하다.
-`page_view` 를 시트에 쓰지 않으므로 방문자당 쓰기가 1~2건으로 줄고, 쓰기 할당량에 걸리지 않는다.
+GA4 는 쓰지 않는다. 방문 수도 `PAGE_VIEW` 이벤트로 시트에 쌓는다.
+방문자당 이벤트는 한 건 늘지만, 서버가 5초/20건 단위로 묶어 쓰기 때문에 시트 쓰기 횟수는 방문자 수와 무관하다.
 
 ### 계층
 ```
@@ -142,8 +140,9 @@ curl -X POST localhost:8080/api/responses \
 퍼널 이벤트. 클라이언트가 모아서 한 번에 보낸다.
 `202` 인 이유는 버퍼에 담기만 했기 때문이다 — 5초 또는 20건마다 시트로 내려간다.
 
-`eventType`: `CTA_CLICK`, `MODAL_OPEN`, `FORM_START`, `FORM_SUBMIT`, `FORM_ERROR`
-`PAGE_VIEW` 는 의도적으로 없다. GA4 담당이다.
+`eventType`: `PAGE_VIEW`, `CTA_CLICK`, `MODAL_OPEN`, `FORM_START`, `FORM_SUBMIT`, `FORM_ERROR`
+`PAGE_VIEW` 의 meta 에는 기기·유입처·경로가 담긴다 — `{"device":"desktop","ref":"direct","path":"/pathly.html"}`
+봇·링크 미리보기 크롤러도 `PAGE_VIEW` 를 남길 수 있다 (GA4 처럼 걸러주지 않는다).
 
 ### `GET /healthz` → `200`
 
@@ -154,13 +153,7 @@ curl -X POST localhost:8080/api/responses \
 각 페이지 `</body>` 앞:
 
 ```html
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXX');
-
   window.LANDING = { api: 'https://<api-host>', variant: 'PATHLY' };  // 페이지별로 바꾼다
 </script>
 <script src="tracker.js"></script>
@@ -180,6 +173,9 @@ curl -X POST localhost:8080/api/responses \
 `dashboard` 시트에 넣어두면 제출이 들어오는 대로 갱신된다.
 
 ```
+=COUNTIFS(events!E:E,"PAGE_VIEW")                                   전체 방문
+=COUNTIFS(events!D:D,"PATHLY",events!E:E,"PAGE_VIEW")               변형별 방문
+=COUNTA(UNIQUE(FILTER(events!C:C,events!E:E="PAGE_VIEW")))          고유 방문자 (session_id 중복 제거)
 =COUNTIFS(responses!C:C,"PATHLY")                                   변형별 제출 수
 =COUNTIFS(events!D:D,"PATHLY",events!E:E,"CTA_CLICK")               변형별 CTA 클릭
 =COUNTIFS(responses!C:C,"PATHLY")/COUNTIFS(events!D:D,"PATHLY",events!E:E,"CTA_CLICK")   폼 제출률
