@@ -67,28 +67,24 @@
     });
   }
 
-  function flush(useBeacon) {
+  function flush() {
     if (!queue.length || !API) return;
     var events = queue.splice(0, queue.length);
-    var body = payload(events);
-    var url = API + '/api/events';
 
-    // 이탈 직전에는 fetch 가 취소될 수 있다. sendBeacon 은 브라우저가 끝까지 보내준다.
-    if (useBeacon && navigator.sendBeacon) {
-      navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }));
-      return;
-    }
-    fetch(url, {
+    // sendBeacon 을 쓰지 않는다. application/json 본문은 CORS 사전 요청이 필요한데
+    // sendBeacon 은 사전 요청을 못 해서 브라우저가 요청을 그냥 버린다.
+    // keepalive 를 붙인 fetch 는 페이지가 닫혀도 전송이 유지되고 사전 요청도 정상이다.
+    fetch(API + '/api/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: body,
+      body: payload(events),
       keepalive: true
     }).catch(function () { /* 추적 실패는 조용히 넘긴다 */ });
   }
 
   function schedule() {
     if (timer) return;
-    timer = setTimeout(function () { timer = null; flush(false); }, FLUSH_INTERVAL);
+    timer = setTimeout(function () { timer = null; flush(); }, FLUSH_INTERVAL);
   }
 
   function track(type, meta) {
@@ -97,7 +93,9 @@
     if (typeof gtag === 'function') {
       gtag('event', type.toLowerCase(), { variant: VARIANT, meta: meta || '' });
     }
-    if (queue.length >= FLUSH_SIZE) flush(false);
+    // PAGE_VIEW 는 바로 보낸다. 방문 수를 세는 신호라 유실되면 전환율 분모가 틀어지고,
+    // 들어오자마자 나가는 사람일수록 기다리다 놓치기 쉽다.
+    if (type === 'PAGE_VIEW' || queue.length >= FLUSH_SIZE) flush();
     else schedule();
   }
 
@@ -135,9 +133,9 @@
   });
 
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') flush(true);
+    if (document.visibilityState === 'hidden') flush();
   });
-  window.addEventListener('pagehide', function () { flush(true); });
+  window.addEventListener('pagehide', function () { flush(); });
 
   /* ---------- 폼 제출 ---------- */
   var form = document.querySelector('form[data-landing-form]');
@@ -171,7 +169,7 @@
         .then(function (res) {
           if (!res.ok) return res.json().then(function (err) { throw err; });
           track('FORM_SUBMIT', null);
-          flush(false);
+          flush();
           form.setAttribute('hidden', '');
           var done = document.querySelector('[data-landing-done]');
           if (done) done.removeAttribute('hidden');
