@@ -1,0 +1,60 @@
+/* ping — design tokens
+   Figma: https://www.figma.com/design/swhVRulPxVqi9fniJggape/
+   2026-12-31 */
+
+:root {
+  /* brand */
+  --aqua-50:  #F4FDFB;
+  --aqua-100: #DDFBF6;
+  --aqua-200: #B9FBEF;
+  --aqua-300: #9DFBEA;
+  --aqua-400: #82FAE4;   /* brand */
+  --aqua-500: #4FEED0;
+  --aqua-600: #14C8A7;
+  --aqua-700: #0F8A73;
+  --aqua-800: #0D6656;
+  --aqua-900: #0E3931;
+
+  /* neutral */
+  --ink:     #14221F;    /* body text */
+  --muted:   #5B6F6B;    /* secondary text */
+  --line:    #E4EAE9;    /* borders */
+  --surface: #FFFFFF;    /* cards */
+  --canvas:  #F6FBFA;    /* page background */
+
+  /* type scale — normalised from 20 sizes found in the file */
+  --fs-display: 64px;
+  --fs-h1:      40px;
+  --fs-h2:      32px;
+  --fs-h3:      24px;
+  --fs-h4:      20px;
+  --fs-body-l:  16px;
+  --fs-body:    14px;
+  --fs-caption: 13px;
+  --fs-label:   12px;
+  --fs-micro:   10px;
+
+  --font-kr: "Noto Sans KR", sans-serif;
+  --font-en: "Inter", sans-serif;
+
+  /* radius */
+  --radius-sm:    6px;   /* tags, labels, status chips */
+  --radius-md:    8px;   /* form buttons */
+  --radius-lg:   12px;   /* inputs, tables, plan cards */
+  --radius-xl:   16px;   /* large cards, comment boxes */
+  --radius-2xl:  20px;   /* speech bubbles, modals */
+  --radius-full: 999px;  /* pills, circles, progress bars */
+
+  /* spacing — 4px base */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+/* NOTE: white text on --aqua-400 fails contrast.
+   Buttons filled with --aqua-400 must use --ink for the label. */
